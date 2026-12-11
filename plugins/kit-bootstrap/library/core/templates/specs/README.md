@@ -1,0 +1,79 @@
+# Specs
+
+This folder holds the project's specification chain. Every change in behaviour is traceable from
+code back to the idea it came from:
+
+```
+commit / PR  ──"Spec:"──▶  tech spec  ──parent──▶  feature spec  ──parent──▶  idea spec
+```
+
+## Why three levels
+
+Each level narrows the problem and lowers the cognitive load of the next one:
+
+| Level | Folder | Skill | Answers | Reads (context) |
+| --- | --- | --- | --- | --- |
+| Idea | `idea_specs/` | `/ideaspec` | Why, for whom, what outcome? | The user's idea, questions and answers |
+| Feature | `feature_specs/` | `/featurespec` | What exactly, in digestible pieces? | One approved idea spec |
+| Tech | `tech_specs/` | `/techspec` | How, down to code organisation? | One approved feature spec + the codebase (not the idea) |
+
+A skill loads only the direct parent, never the grandparent. An idea may yield several features; a
+feature may yield several tech specs.
+
+## File names
+
+`<level>_<YYYYMMDD>_<short-english-name>.md`, e.g. `idea_20261211_offline-sync.md`,
+`feature_20261212_offline-queue.md`, `tech_20261213_offline-queue-storage.md`.
+
+- `short-english-name`: kebab-case, 2–5 words.
+- If the same name already exists for that date, add `-2`, `-3`, ….
+
+## Header
+
+The first lines of every spec are machine-readable, before the title:
+
+```
+parent: <parent file name | none>
+status: <status>
+fixes: <file name of the spec this one corrects>   # only for fixes
+```
+
+- Ideas have `parent: none`.
+- Features point to an idea, tech specs to a feature, always by file name only.
+
+## Statuses
+
+| Status | Meaning | Next allowed |
+| --- | --- | --- |
+| `draft` | Being written or discussed | `approved`, `rejected` |
+| `approved` | Agreed; the next level may start from it | `implemented`, `superseded` |
+| `implemented` | Merged into the codebase (tech specs; features/ideas when all children are) | `superseded` |
+| `superseded` | Replaced by a newer spec (usually a fix); keep the file | – |
+| `rejected` | Decided against; keep the file for the record | – |
+
+A next-level spec can only start from an `approved` parent. Only the user approves.
+
+## Defects
+
+Every defect comes from a mistake at some level. `/bugspec` finds that level and creates the new spec
+there:
+
+- **Technical mistake** (the feature was right, the implementation was not): a new tech spec whose
+  `parent` is the feature where the behaviour was originally specified, with `fixes:` naming the
+  faulty tech spec.
+- **Conceptual mistake** (the feature itself was wrong or incomplete): a new feature spec whose
+  `parent` is the original idea, with `fixes:` naming the faulty feature spec; then a new tech spec
+  from it.
+- The faulty spec becomes `superseded`. Over time, `fixes:` lines show where mistakes tend to arise.
+
+Pure maintenance (dependency bumps, formatting, typos) needs no spec.
+
+## Linking code to specs
+
+Every implementation commit and PR description includes `Spec: <tech spec file name>`. To answer
+"why is this code like this?": `git log` on the lines → `Spec:` → tech spec → `parent` → feature →
+`parent` → idea.
+
+## What does not belong here
+
+Plans, notes, handoff state and anything temporary live in `.agent/` (git-ignored).

@@ -1,0 +1,26 @@
+---
+name: featurespec
+description: Break one approved idea spec into digestible feature specs in specs/feature_specs/, clarifying each with questions. Use when an idea spec is approved and needs to be split into features.
+argument-hint: "<idea spec file name>"
+---
+
+# Feature spec
+
+Input: exactly one idea spec, named in `$ARGUMENTS` (file name in `specs/idea_specs/`). If none is
+given, list ideas with `status: approved` and ask which one.
+
+Read `specs/README.md` for the rules. Load **only** the parent idea spec; do not read the codebase
+except `AGENTS.md`, and do not read other specs unless the user points to one.
+
+## Steps
+
+1. Check the idea's header: `status` must be `approved`. If not, stop and say so.
+2. Propose a split into features. A good feature is user-visible or clearly testable, small enough
+   to be specified on one page and implemented in a few sessions, and independent where possible.
+   Show the list (name + one line each) and let the user adjust it.
+3. For each agreed feature, ask the questions needed to pin down behaviour: user flow, rules and
+   edge cases, acceptance criteria, what is explicitly out. One message per feature, at most 7
+   questions.
+4. Write each to `specs/feature_specs/feature_<YYYYMMDD>_<short-english-name>.md` from
+   [template.md](template.md). The **first line is `parent: <idea file name>`**; `status: draft`.
+5. Tell the user the file names. Next step after approval: `/techspec <feature file name>`.

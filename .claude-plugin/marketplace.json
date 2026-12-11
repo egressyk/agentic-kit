@@ -1,0 +1,12 @@
+{
+  "name": "agentic-kit",
+  "description": "Private marketplace: a bootstrap plugin that lays down a project's agentic development environment, then steps away.",
+  "owner": { "name": "egressyk" },
+  "plugins": [
+    {
+      "name": "kit-bootstrap",
+      "source": "./plugins/kit-bootstrap",
+      "description": "Sets up a project's agentic environment (AGENTS.md, CLAUDE.md, rules, skills, agents, hooks, spec chain) and leaves no reference behind."
+    }
+  ]
+}

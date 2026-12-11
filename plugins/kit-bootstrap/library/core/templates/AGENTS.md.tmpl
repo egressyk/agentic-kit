@@ -1,0 +1,31 @@
+# <!-- fill: project name -->
+
+<!-- fill: 1–3 sentences: what this project is, for whom, and what "done" looks like. -->
+
+## Commands
+
+<!-- fill: only commands that were confirmed or verified. Remove lines that do not apply. -->
+- Install: `<!-- fill -->`
+- Build: `<!-- fill -->`
+- Test (all): `<!-- fill -->`
+- Test (one package / one file): `<!-- fill -->`
+- Lint: `<!-- fill -->`
+- Typecheck: `<!-- fill -->`
+
+## Layout
+
+<!-- fill: a short map of top-level folders and, in a monorepo, each package with one line on its role. -->
+
+## Always
+
+- Work from a spec. New behaviour starts with `/ideaspec`, then `/featurespec`, then `/techspec`; implementation follows an approved tech spec (`/implement`). Defects start with `/bugspec`. See `specs/README.md`.
+- Pure maintenance (dependency bumps, formatting, typos) needs no spec.
+- Reference the tech spec in every implementation commit and PR: `Spec: <tech spec file name>`.
+- Run the typecheck and the tests of the packages you touched before calling work done.
+- Keep temporary notes, plans and handoff state in `.agent/` (git-ignored), never in `specs/`.
+<!-- fill: add up to 5 project-specific "always" rules from the interview, or delete this line. -->
+
+## Never
+
+- Never read or print secrets (`.env*`, keys, tokens).
+<!-- fill: project-specific no-go areas from the interview (production systems, data, external APIs), or delete this line. -->

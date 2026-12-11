@@ -1,0 +1,7 @@
+@AGENTS.md
+
+## Claude Code specifics
+
+- Use the `explorer` subagent for broad codebase searches; keep the main context for decisions and edits.
+- Use the `reviewer` subagent before calling an implementation done, and `test-runner` for long test runs.
+- When context is getting full or you stop mid-task, run `/handoff`. A new session starts with `/resume`.

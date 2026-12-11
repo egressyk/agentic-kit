@@ -1,0 +1,9 @@
+{
+  "name": "kit-bootstrap",
+  "displayName": "Agentic Kit Bootstrap",
+  "version": "0.1.0",
+  "description": "Lays down a project-specific agentic development environment from a template library, then steps away. Invoke with /kit-bootstrap:project-init.",
+  "author": { "name": "egressyk" },
+  "license": "UNLICENSED",
+  "keywords": ["bootstrap", "scaffold", "spec-driven", "agents-md"]
+}

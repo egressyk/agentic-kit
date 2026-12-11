@@ -1,0 +1,15 @@
+name: validate
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @anthropic-ai/claude-code
+      - run: claude plugin validate . --strict
+      - run: claude plugin validate ./plugins/kit-bootstrap --strict
+      - run: node --check plugins/kit-bootstrap/scripts/detect.mjs && node --check plugins/kit-bootstrap/scripts/leak-check.mjs
+      - run: bash -n plugins/kit-bootstrap/library/core/hooks/*.sh
