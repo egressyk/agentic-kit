@@ -1,5 +1,7 @@
 parent: none
 status: draft
+supersedes: <idea file>   # only if this idea replaces an earlier one; else delete
+related: <idea file>, ... # only if it overlaps earlier ideas; else delete
 
 # Idea: <title>
 

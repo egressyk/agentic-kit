@@ -36,10 +36,23 @@ The first lines of every spec are machine-readable, before the title:
 parent: <parent file name | none>
 status: <status>
 fixes: <file name of the spec this one corrects>   # only for fixes
+supersedes: <idea file name>                       # ideas only: replaces an earlier idea
+related: <idea file name>, ...                     # ideas only: overlaps, both stay valid
 ```
 
 - Ideas have `parent: none`.
 - Features point to an idea, tech specs to a feature, always by file name only.
+
+## Conflicts between ideas
+
+`/ideaspec` compares a new idea with the live earlier ideas (`draft`, `approved`, `implemented`),
+reading only their headers and their Problem, Outcome and Scope sections. It is a judgement, not an
+exact check; the user decides. A replaced idea is linked with `supersedes:` and becomes `superseded`
+when the new idea is approved; an overlap is linked with `related:`. An idea with an unresolved
+conflict cannot be approved.
+
+Links are one-directional: only the newer spec names the older one, and the older file changes only
+its status. To find what points to a spec, search: `grep -l "<file name>" specs/*/*.md`.
 
 ## Acceptance criteria
 
