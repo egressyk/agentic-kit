@@ -31,8 +31,9 @@ when you call it.
 
 - `AGENTS.md` (project description, max. 200 lines) and `CLAUDE.md` (imports `AGENTS.md`)
 - `.claude/settings.json`: permissions and hooks
-- `.claude/skills/`: `ideaspec`, `featurespec`, `techspec`, `bugspec`, `implement`, `handoff`, `resume`
-- `.claude/agents/`: `explorer`, `reviewer`, `test-runner`
+- `.claude/skills/`: `intake`, `ideaspec`, `featurespec`, `techspec`, `specreview`, `approve`, `specstatus`, `bugspec`, `implement`, `handoff`, `resume`
+- `.claude/agents/`: `explorer`, `spec-reviewer`, `reviewer`, `test-runner`
+- `.claude/scripts/spec-tools.mjs`: deterministic approval gate and spec tree
 - `.claude/hooks/`: reload the handoff at session start; snapshot and summary instructions before compaction; block edits to implemented specs other than their status
 - `specs/` with the three-level spec chain (idea → feature → tech) and its `specs/README.md` meta file
 - with a stack pack (`ts-monorepo`): path-scoped rules per package and a format-on-edit hook

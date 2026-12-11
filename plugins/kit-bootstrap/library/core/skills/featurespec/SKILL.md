@@ -26,4 +26,5 @@ except `AGENTS.md`, and do not read other specs unless the user points to one.
    write it. Do not write the file until the criteria are agreed with the user.
 5. Write each to `specs/feature_specs/feature_<YYYYMMDD>_<short-english-name>.md` from
    [template.md](template.md). The **first line is `parent: <idea file name>`**; `status: draft`.
-6. Tell the user the file names. Next step after approval: `/techspec <feature file name>`.
+6. Tell the user the file names and the next steps for each: `/specreview` until it passes,
+   `/approve`, then `/techspec <feature file name>`.

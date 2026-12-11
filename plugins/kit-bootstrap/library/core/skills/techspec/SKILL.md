@@ -27,4 +27,5 @@ the idea spec** (the grandparent): the feature is the contract.
    criteria where needed (typecheck clean, migration reversible, no new dependency cycle, ...).
    Name the test that proves each one.
 6. If the feature is too big for one tech spec, split it and say so.
-7. Tell the user the file name. Next step after approval: `/implement <tech file name>`.
+7. Tell the user the file name and the next steps: `/specreview` until it passes, `/approve`, then
+   `/implement <tech file name>`.

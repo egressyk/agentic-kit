@@ -36,6 +36,7 @@ The first lines of every spec are machine-readable, before the title:
 parent: <parent file name | none>
 status: <status>
 fixes: <file name of the spec this one corrects>   # only for fixes
+source: <ticket id or link>                        # ideas from /intake
 supersedes: <idea file name>                       # ideas only: replaces an earlier idea
 related: <idea file name>, ...                     # ideas only: overlaps, both stay valid
 ```
@@ -72,17 +73,42 @@ cannot be approved.
   (`T1 (covers F1)`), plus technical checks. Every `F` is covered by at least one `T`.
 - Implementation ticks a `T` only when its test passes or it is otherwise verified.
 
+## Review and approval
+
+```
+write (/ideaspec, /featurespec, /techspec) ─▶ /specreview ─FAIL─▶ change the spec ─┐
+                                                  ▲                                  │
+                                                  └──────────────────────────────────┘
+                                             PASS ─▶ /approve ─▶ next level
+```
+
+- `/specreview` runs an independent `spec-reviewer` subagent with fresh context: it sees only the
+  spec and its direct parent (and, for tech specs, the code). Its verdict and findings go to
+  `.agent/reviews/<spec file name>` (git-ignored). Specs never get a review section: while a spec
+  fails review it is changed until it passes.
+- `/approve` is the only way to set `approved`. It runs `.claude/scripts/spec-tools.mjs`, which
+  refuses unless: the spec is `draft`; the last review is `PASS` and was made on the current
+  content; the parent is `approved` or `implemented`; acceptance criteria exist; every `F` of the
+  parent feature is covered by a `T`; every `supersedes:`, `fixes:` and `related:` file exists.
+- `/specstatus` prints the whole chain as a tree with statuses and review state.
+
+## Sources
+
+Work that arrives from outside (ticket, issue, email) enters through `/intake`, which writes an idea
+draft with a `source: <id or link>` header line. The source system is never written to unless the
+user asks.
+
 ## Statuses
 
 | Status | Meaning | Next allowed |
 | --- | --- | --- |
-| `draft` | Being written or discussed | `approved`, `rejected` |
+| `draft` | Being written, reviewed and changed | `approved` (only via `/approve`), `rejected` |
 | `approved` | Agreed; the next level may start from it | `implemented`, `superseded` |
 | `implemented` | Merged into the codebase (tech specs; features/ideas when all children are) | `superseded` |
 | `superseded` | Replaced by a newer spec (usually a fix); keep the file | – |
 | `rejected` | Decided against; keep the file for the record | – |
 
-A next-level spec can only start from an `approved` parent. Only the user approves.
+A next-level spec can only start from an `approved` parent. Only the user approves, with `/approve`.
 
 ## Defects
 

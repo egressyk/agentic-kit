@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 (2026-12-11)
+- Spec review gate: `spec-reviewer` agent (fresh context, level-specific checks, PASS/FAIL) and `/specreview`; findings stay in `.agent/reviews/`, specs get no review section.
+- `/approve`: the only way to approve; `spec-tools.mjs` checks review verdict on current content, parent status, acceptance criteria and F→T coverage.
+- `/specstatus`: chain tree with statuses and review state. `/intake`: ticket or document to idea draft with a `source:` header.
+
 ## 0.4.0 (2026-12-11)
 - Implemented (and superseded) specs are frozen: only the `status` line may change; changes go into a new spec. Enforced by a new `PreToolUse` hook, `protect-specs.mjs`.
 

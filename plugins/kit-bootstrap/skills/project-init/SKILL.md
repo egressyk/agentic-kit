@@ -60,9 +60,10 @@ plan a **merge**: keep the user's content, add what is missing, never silently o
 Copy from `library/core/` into the project, unchanged:
 - `skills/*` → `.claude/skills/*`
 - `agents/*` → `.claude/agents/*`
-- `hooks/*` → `.claude/hooks/*` (keep them executable: `chmod +x`). `protect-specs.mjs` needs
-  Node.js on the machine; if `node` is not available, tell the user and leave that hook and its
-  `PreToolUse` entry out (the rule still stands in `specs/README.md`).
+- `scripts/*` → `.claude/scripts/*`
+- `hooks/*` → `.claude/hooks/*` (keep them executable: `chmod +x`). `protect-specs.mjs` and
+  `scripts/spec-tools.mjs` need Node.js on the machine; if `node` is not available, tell the user
+  that the hook and `/approve`, `/specstatus` will not work until Node.js is installed.
 - `templates/specs/README.md` → `specs/README.md`, and create empty `specs/idea_specs/`,
   `specs/feature_specs/`, `specs/tech_specs/` (each with a `.gitkeep`).
 
@@ -94,4 +95,5 @@ If a stack pack was chosen, also copy its `hooks/*` into `.claude/hooks/`.
 Show `git status` and a summary of the diff. Ask the user to approve. On approval, commit with the
 message `chore: set up agentic development environment`. Then tell the user:
 - the project is self-contained; the bootstrap plugin can be disabled,
-- how to start: `/ideaspec` for a new idea, `/bugspec` for a defect, `/resume` to continue work.
+- how to start: `/intake` for a ticket, `/ideaspec` for a new idea, `/bugspec` for a defect,
+  `/specstatus` for an overview, `/resume` to continue work.

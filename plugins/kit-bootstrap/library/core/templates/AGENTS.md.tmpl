@@ -20,6 +20,7 @@
 
 - Work from a spec. New behaviour starts with `/ideaspec`, then `/featurespec`, then `/techspec`; implementation follows an approved tech spec (`/implement`). Defects start with `/bugspec`. See `specs/README.md`.
 - Pure maintenance (dependency bumps, formatting, typos) needs no spec.
+- A spec is approved only through `/specreview` (until PASS) and then `/approve`; never edit `status: approved` by hand.
 - An implemented spec is frozen: only its `status` line may change; changes go into a new spec.
 - Feature and tech specs always have an acceptance criteria list; work is done when every criterion is verified.
 - Reference the tech spec in every implementation commit and PR: `Spec: <tech spec file name>`.

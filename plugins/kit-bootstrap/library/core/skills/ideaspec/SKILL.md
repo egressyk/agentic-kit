@@ -25,12 +25,12 @@ Read `specs/README.md` first for naming, header and status rules.
    report each candidate to the user in one line (which idea, conflict or overlap, why) and let them
    decide:
    - **Replaces** an earlier idea → `supersedes: <idea file>` in the new header; when the new idea is
-     approved, set the old one to `status: superseded` (the only edit to the old file).
+     approved (`/approve` does this), set the old one to `status: superseded` (the only edit to the old file).
    - **Overlaps** but both stay valid → `related: <idea file>, <idea file>`.
    - **Conflicts** and neither replaces the other → narrow one of them first. An idea with an
      unresolved conflict cannot be approved.
    If nothing relevant is found, say so in one line.
 5. Write `specs/idea_specs/idea_<YYYYMMDD>_<short-english-name>.md` from [template.md](template.md)
    with today's date. Check the folder first for a name clash (`-2` suffix).
-6. Set `status: draft`. Tell the user the file name and that the next step after their approval is
-   `/featurespec <file name>`. Only the user changes the status to `approved`.
+6. Set `status: draft`. Tell the user the file name and the next steps: `/specreview <file name>`
+   until it passes, then `/approve <file name>`, then `/featurespec <file name>`.
