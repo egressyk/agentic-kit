@@ -60,7 +60,9 @@ plan a **merge**: keep the user's content, add what is missing, never silently o
 Copy from `library/core/` into the project, unchanged:
 - `skills/*` → `.claude/skills/*`
 - `agents/*` → `.claude/agents/*`
-- `hooks/*` → `.claude/hooks/*` (keep them executable: `chmod +x`)
+- `hooks/*` → `.claude/hooks/*` (keep them executable: `chmod +x`). `protect-specs.mjs` needs
+  Node.js on the machine; if `node` is not available, tell the user and leave that hook and its
+  `PreToolUse` entry out (the rule still stands in `specs/README.md`).
 - `templates/specs/README.md` → `specs/README.md`, and create empty `specs/idea_specs/`,
   `specs/feature_specs/`, `specs/tech_specs/` (each with a `.gitkeep`).
 

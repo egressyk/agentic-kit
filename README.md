@@ -33,7 +33,7 @@ when you call it.
 - `.claude/settings.json`: permissions and hooks
 - `.claude/skills/`: `ideaspec`, `featurespec`, `techspec`, `bugspec`, `implement`, `handoff`, `resume`
 - `.claude/agents/`: `explorer`, `reviewer`, `test-runner`
-- `.claude/hooks/`: reload the handoff at session start; snapshot and summary instructions before compaction
+- `.claude/hooks/`: reload the handoff at session start; snapshot and summary instructions before compaction; block edits to implemented specs other than their status
 - `specs/` with the three-level spec chain (idea → feature → tech) and its `specs/README.md` meta file
 - with a stack pack (`ts-monorepo`): path-scoped rules per package and a format-on-edit hook
 

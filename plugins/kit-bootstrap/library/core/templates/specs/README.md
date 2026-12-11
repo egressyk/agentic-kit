@@ -43,6 +43,14 @@ related: <idea file name>, ...                     # ideas only: overlaps, both 
 - Ideas have `parent: none`.
 - Features point to an idea, tech specs to a feature, always by file name only.
 
+## Implemented specs are frozen
+
+Once a spec has reached `implemented` (and also when it is `superseded`), only its `status` line may
+change. Any change in content goes into a new spec that points to it (`fixes:` for a defect,
+`supersedes:` for a replaced idea). A `PreToolUse` hook (`.claude/hooks/protect-specs.mjs`) blocks
+other edits. Before that point (`draft`, `approved`) a spec may still be edited, e.g. to tick
+acceptance criteria during implementation.
+
 ## Conflicts between ideas
 
 `/ideaspec` compares a new idea with the live earlier ideas (`draft`, `approved`, `implemented`),

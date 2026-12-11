@@ -1,0 +1,45 @@
+#!/usr/bin/env node
+// PreToolUse (Edit|Write|MultiEdit): once a spec has been implemented (status implemented or
+// superseded), only its status line may change. Any other change must go into a new spec.
+// Exit 2 blocks the tool call; stderr is shown to Claude as the reason.
+import { existsSync, readFileSync } from "node:fs";
+import { resolve, relative } from "node:path";
+
+const FROZEN = new Set(["implemented", "superseded"]);
+const SPEC_RE = /(^|\/)specs\/(idea|feature|tech)_specs\/[^/]+\.md$/;
+
+let input;
+try { input = JSON.parse(readFileSync(0, "utf8")); } catch { process.exit(0); }
+const ti = input?.tool_input ?? {};
+const root = process.env.CLAUDE_PROJECT_DIR || input?.cwd || process.cwd();
+if (!ti.file_path) process.exit(0);
+const abs = resolve(root, ti.file_path);
+const rel = relative(root, abs).split("\\").join("/");
+if (!SPEC_RE.test(rel) || !existsSync(abs)) process.exit(0);
+
+const before = readFileSync(abs, "utf8");
+const status = (before.match(/^status:\s*([a-z-]+)/m) || [])[1];
+if (!FROZEN.has(status)) process.exit(0);
+
+const applyEdit = (text, e) => {
+  if (typeof e.old_string !== "string" || typeof e.new_string !== "string") return null;
+  if (!text.includes(e.old_string)) return text; // the tool itself will fail; nothing to judge
+  return e.replace_all ? text.split(e.old_string).join(e.new_string) : text.replace(e.old_string, e.new_string);
+};
+
+let after = null;
+if (typeof ti.content === "string") after = ti.content;
+else if (Array.isArray(ti.edits)) {
+  after = before;
+  for (const e of ti.edits) { after = applyEdit(after, e); if (after === null) break; }
+} else after = applyEdit(before, ti);
+
+const strip = (t) => t.replace(/^status:.*$/m, "status:");
+if (after !== null && strip(after) === strip(before)) process.exit(0);
+
+process.stderr.write(
+  `${rel} has status "${status}" and is frozen: only its status line may change. ` +
+  `Put the change into a new spec instead (/bugspec for a defect, /featurespec or /techspec for a change, ` +
+  `with fixes: or supersedes: pointing to this file). See specs/README.md.\n`
+);
+process.exit(2);

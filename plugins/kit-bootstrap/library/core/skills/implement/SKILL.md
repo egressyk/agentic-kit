@@ -19,7 +19,8 @@ unless the tech spec is ambiguous; then read the parent feature only.
    long runs.
 3. Commit per step when the user wants commits. Every commit message ends with
    `Spec: <tech spec file name>`.
-4. If reality contradicts the spec, stop and tell the user. Either the spec is updated (still
+4. If reality contradicts the spec, stop and tell the user. (This applies while the spec is
+   `approved`; an `implemented` spec is frozen and only a new spec can change it.) Either the spec is updated (still
    `approved`, with a short "Changed during implementation" note), or the work goes back to
    `/techspec`.
 5. When all steps are done, check every acceptance criterion (`T1`, ...) of the tech spec: tick it in
