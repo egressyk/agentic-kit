@@ -22,5 +22,9 @@ the idea spec** (the grandparent): the feature is the contract.
    [template.md](template.md). The **first line is `parent: <feature file name>`**; `status: draft`.
    Be concrete: packages, modules, files to add or change, public interfaces and types, data
    changes, tests to write, order of steps. Each step should be small enough for one commit.
-5. If the feature is too big for one tech spec, split it and say so.
-6. Tell the user the file name. Next step after approval: `/implement <tech file name>`.
+5. The tech spec **must** have an `Acceptance criteria` section (`T1`, `T2`, ...). Every feature
+   criterion (`F1`, ...) is covered by at least one tech criterion that names it; add technical
+   criteria where needed (typecheck clean, migration reversible, no new dependency cycle, ...).
+   Name the test that proves each one.
+6. If the feature is too big for one tech spec, split it and say so.
+7. Tell the user the file name. Next step after approval: `/implement <tech file name>`.

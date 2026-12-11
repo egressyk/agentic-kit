@@ -22,7 +22,9 @@ unless the tech spec is ambiguous; then read the parent feature only.
 4. If reality contradicts the spec, stop and tell the user. Either the spec is updated (still
    `approved`, with a short "Changed during implementation" note), or the work goes back to
    `/techspec`.
-5. When all steps are done, run the `reviewer` subagent against the spec and fix what it finds.
+5. When all steps are done, check every acceptance criterion (`T1`, ...) of the tech spec: tick it in
+   the spec only when its test passes or it is otherwise verified. Then run the `reviewer` subagent
+   against the spec and fix what it finds. Work is not done while a criterion is unticked.
 6. Tell the user what was done. After merge, set the tech spec to `status: implemented`; if it has a
    `fixes:` line, set that spec to `status: superseded`. When all tech specs of a feature are
    implemented, offer to mark the feature `implemented` too.

@@ -20,6 +20,7 @@
 
 - Work from a spec. New behaviour starts with `/ideaspec`, then `/featurespec`, then `/techspec`; implementation follows an approved tech spec (`/implement`). Defects start with `/bugspec`. See `specs/README.md`.
 - Pure maintenance (dependency bumps, formatting, typos) needs no spec.
+- Feature and tech specs always have an acceptance criteria list; work is done when every criterion is verified.
 - Reference the tech spec in every implementation commit and PR: `Spec: <tech spec file name>`.
 - Run the typecheck and the tests of the packages you touched before calling work done.
 - Keep temporary notes, plans and handoff state in `.agent/` (git-ignored), never in `specs/`.

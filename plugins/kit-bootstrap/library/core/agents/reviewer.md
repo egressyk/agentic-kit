@@ -13,8 +13,9 @@ Check, in this order:
 1. **Spec conformance**: every step and every interface in the tech spec is implemented; nothing
    outside its scope changed without a note.
 2. **Correctness**: logic errors, unhandled edge cases, error handling, concurrency, data loss.
-3. **Tests**: each acceptance criterion the spec maps to a test is covered; tests assert behaviour,
-   not implementation details.
+3. **Acceptance criteria**: every `T` criterion of the tech spec is met and proven by a test or a
+   named check; every `F` criterion of the parent feature is covered by some `T` criterion. Tests
+   assert behaviour, not implementation details.
 4. **Rules**: `AGENTS.md` and the matching `.claude/rules/` files.
 5. **Traceability**: commits carry `Spec: <file>`; the spec's header is correct.
 

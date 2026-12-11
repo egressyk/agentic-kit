@@ -12,7 +12,8 @@ status: draft
 ## Edge cases
 
 ## Acceptance criteria
-- [ ]
+<!-- Required. Observable, testable statements of done, numbered F1, F2, ... -->
+- [ ] F1:
 
 ## Out of scope
 

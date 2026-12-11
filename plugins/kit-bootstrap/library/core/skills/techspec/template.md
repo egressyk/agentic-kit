@@ -15,8 +15,13 @@ status: draft
 
 ## Data and migrations
 
+## Acceptance criteria
+<!-- Required. Concrete, verifiable checks that this tech spec is done. Cover every acceptance
+criterion of the parent feature (reference it as F1, F2, ...) plus technical ones. -->
+- [ ] T1 (covers F1):
+
 ## Tests
-<!-- Which tests prove each acceptance criterion of the parent feature. -->
+<!-- Which test proves which acceptance criterion. -->
 
 ## Steps
 1.

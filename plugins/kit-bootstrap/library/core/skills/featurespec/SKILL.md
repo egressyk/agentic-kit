@@ -21,6 +21,9 @@ except `AGENTS.md`, and do not read other specs unless the user points to one.
 3. For each agreed feature, ask the questions needed to pin down behaviour: user flow, rules and
    edge cases, acceptance criteria, what is explicitly out. One message per feature, at most 7
    questions.
-4. Write each to `specs/feature_specs/feature_<YYYYMMDD>_<short-english-name>.md` from
+4. Every feature spec **must** have an `Acceptance criteria` section with at least one numbered
+   criterion (`F1`, `F2`, ...). Each criterion is observable and testable by someone who did not
+   write it. Do not write the file until the criteria are agreed with the user.
+5. Write each to `specs/feature_specs/feature_<YYYYMMDD>_<short-english-name>.md` from
    [template.md](template.md). The **first line is `parent: <idea file name>`**; `status: draft`.
-5. Tell the user the file names. Next step after approval: `/techspec <feature file name>`.
+6. Tell the user the file names. Next step after approval: `/techspec <feature file name>`.

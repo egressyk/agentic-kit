@@ -41,6 +41,16 @@ fixes: <file name of the spec this one corrects>   # only for fixes
 - Ideas have `parent: none`.
 - Features point to an idea, tech specs to a feature, always by file name only.
 
+## Acceptance criteria
+
+Every feature spec and every tech spec has an `Acceptance criteria` section; a spec without one
+cannot be approved.
+
+- Feature criteria are numbered `F1`, `F2`, ...: observable, testable statements of done.
+- Tech criteria are numbered `T1`, `T2`, ...: each names the feature criteria it covers
+  (`T1 (covers F1)`), plus technical checks. Every `F` is covered by at least one `T`.
+- Implementation ticks a `T` only when its test passes or it is otherwise verified.
+
 ## Statuses
 
 | Status | Meaning | Next allowed |
