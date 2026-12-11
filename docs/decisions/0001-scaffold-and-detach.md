@@ -1,14 +1,15 @@
-# 0001: Lefektet és kilép
+# 0001: Lay down, then step away
 
-Dátum: 2026-12-11 · Státusz: elfogadva
+Date: 2026-12-11 · Status: accepted
 
-## Döntés
-A marketplace egyetlen bootstrap plugint tartalmaz. A közös skillek, agentek és hookok nem pluginként
-futnak a projektekben, hanem a bootstrap bemásolja őket a projekt `.claude/` mappájába.
+## Decision
+The marketplace holds a single bootstrap plugin. The shared skills, agents and hooks do not run as
+plugins inside projects; the bootstrap copies them into the project's `.claude/` folder.
 
-## Miért
-A keret univerzális, de egy projektbe betöltve csak a kereteket fektesse le, semmit ne
-szivárogtasson, és a további fejlesztésben ne vegyen részt.
+## Why
+The framework is universal, but once loaded into a project it should only lay down the frame, leak
+nothing, and take no part in further development.
 
-## Következmény
-A keret javítása csak az ezután indított projektekbe kerül be. Meglévő projektbe kézzel vihető át.
+## Consequence
+Improvements to the framework reach only projects bootstrapped afterwards. Existing projects can
+adopt them by hand.

@@ -1,62 +1,63 @@
 # agentic-kit
 
-Privát Claude Code marketplace egyetlen pluginnal (`kit-bootstrap`). A plugin egy új vagy meglévő
-projektben lefekteti az agentic fejlesztői környezetet, utána kilép. A projekt ezután önálló: nem
-hivatkozik erre a repóra, és ez a repó nem vesz részt a további fejlesztésében.
+A private Claude Code marketplace with a single plugin, `kit-bootstrap`. The plugin lays down the
+agentic development environment in a new or existing project, then steps away. From then on the
+project is self-contained: it holds no reference to this repository, and this repository takes no
+part in its further development.
 
-## Használat
+## Usage
 
-Egyszer, a gépeden:
+Once, on your machine:
 
 ```
 /plugin marketplace add egressyk/agentic-kit
 /plugin install kit-bootstrap@agentic-kit
 ```
 
-(Privát repó, ezért a gépeden lévő git hozzáférésnek el kell érnie.)
+(The repository is private, so your local git credentials must be able to reach it.)
 
-Egy projektben, a projekt gyökeréből indított Claude Code sessionben:
+In a project, in a Claude Code session started from the project root:
 
 ```
 /kit-bootstrap:project-init
 ```
 
-A skill felméri a repót, feltesz néhány kérdést, megmutatja a tervezett fájlokat, legenerálja őket,
-lefuttat egy szivárgás-ellenőrzést, és jóváhagyás után egy commitban menti. A skill
-`disable-model-invocation: true` beállítású, így más sessionökben nem kerül a kontextusba; csak
-kézzel hívható.
+The skill surveys the repository, asks a few questions, shows the files it plans to write, generates
+them, runs a leak check, and commits them in one commit after your approval. It is set to
+`disable-model-invocation: true`, so it never enters the context of other sessions; it runs only
+when you call it.
 
-## Mit kap a projekt
+## What the project gets
 
-- `AGENTS.md` (projektleírás, max. 200 sor) és `CLAUDE.md` (importálja az AGENTS.md-t)
-- `.claude/settings.json`: jogosultságok, hookok
+- `AGENTS.md` (project description, max. 200 lines) and `CLAUDE.md` (imports `AGENTS.md`)
+- `.claude/settings.json`: permissions and hooks
 - `.claude/skills/`: `ideaspec`, `featurespec`, `techspec`, `bugspec`, `implement`, `handoff`, `resume`
 - `.claude/agents/`: `explorer`, `reviewer`, `test-runner`
-- `.claude/hooks/`: handoff visszatöltése session indításkor, pillanatkép és összefoglaló-utasítás tömörítés előtt
-- `specs/` a háromszintű spec-lánccal (idea → feature → tech) és a `specs/README.md` meta-fájllal
-- stack-csomag esetén (`ts-monorepo`): csomagonkénti path-scoped szabályok és formázó hook
+- `.claude/hooks/`: reload the handoff at session start; snapshot and summary instructions before compaction
+- `specs/` with the three-level spec chain (idea → feature → tech) and its `specs/README.md` meta file
+- with a stack pack (`ts-monorepo`): path-scoped rules per package and a format-on-edit hook
 
-Részletek: [docs/principles.md](docs/principles.md), döntések: [docs/decisions/](docs/decisions/).
+Details: [docs/principles.md](docs/principles.md); decisions: [docs/decisions/](docs/decisions/).
 
-## Felépítés
+## Layout
 
 ```
 .claude-plugin/marketplace.json
 plugins/kit-bootstrap/
   .claude-plugin/plugin.json
-  skills/project-init/SKILL.md     # a bootstrap folyamat
-  scripts/detect.mjs               # repó felmérése (JSON)
-  scripts/leak-check.mjs           # szivárgás-ellenőrzés
-  library/core/                    # stackfüggetlen sablonok, ezek másolódnak a projektbe
-  library/stacks/ts-monorepo/      # opcionális stack-csomag
+  skills/project-init/SKILL.md     # the bootstrap procedure
+  scripts/detect.mjs               # repository survey (JSON)
+  scripts/leak-check.mjs           # leak check
+  library/core/                    # stack-independent templates, copied into the project
+  library/stacks/ts-monorepo/      # optional stack pack
 docs/
 ```
 
-A sablonkönyvtár a plugin mappáján belül van, mert telepítéskor csak a plugin mappája kerül a gépre.
+The template library lives inside the plugin folder because only the plugin folder is installed.
 
-## Fejlesztés
+## Development
 
 ```
 claude plugin validate . --strict
-claude --plugin-dir ./plugins/kit-bootstrap   # helyi kipróbálás egy tesztprojektben
+claude --plugin-dir ./plugins/kit-bootstrap   # try it locally in a test project
 ```

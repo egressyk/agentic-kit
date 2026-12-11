@@ -1,6 +1,6 @@
-# Következő lépések
+# Next steps
 
-- [ ] Kipróbálás egy pilot projekten (új és meglévő repó), tapasztalatok ADR-be.
-- [ ] Eval esetek a skillekhez (`claude plugin eval`), különösen `project-init`, `featurespec`, `bugspec`.
-- [ ] Szivárgás-ellenőrzés a keret CI-jában a sablonkönyvtárra is (tiltólista konkrét projektnevekre).
-- [ ] További stack-csomagok igény szerint.
+- [ ] Try it on a pilot project (new and existing repository); record lessons as ADRs.
+- [ ] Eval cases for the skills (`claude plugin eval`), especially `project-init`, `featurespec`, `bugspec`.
+- [ ] Run the leak check on the template library in the framework's CI too (denylist of specific project names).
+- [ ] More stack packs as needed.

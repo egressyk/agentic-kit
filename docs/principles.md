@@ -1,18 +1,18 @@
-# Alapelvek
+# Principles
 
-1. **Lefektet és kilép.** A keret csak a bootstrap pillanatában dolgozik. Minden, amit a projekt
-   használ, a projekt saját fájljaiba kerül, és onnantól a projekté.
-2. **Nincs szivárgás egyik irányba sem.** A sablonok nem tartalmaznak adatot konkrét projektekből; a
-   projekt nem kap hivatkozást a keretre (se marketplace-bejegyzést, se verziójelölőt); a projektből
-   semmi nem kerül vissza automatikusan. A `leak-check.mjs` ezt ellenőrzi.
-3. **Vékony, mindig betöltött kontextus.** Az `AGENTS.md` 200 sor alatt marad, csak mindig igaz
-   tényekkel. Résztérületi tudás path-scoped rule-ba, többlépéses eljárás skillbe kerül.
-4. **Determinisztikus, ami lehet.** Ami minden alkalommal kell (formázás, titkok védelme, handoff
-   pillanatkép), az hook vagy jogosultsági szabály, nem kérés a promptban.
-5. **Spec-lánc.** Idea → feature → tech, szintenként csökkenő kognitív terheléssel; minden skill csak
-   a közvetlen szülőt tölti be. A hibák a tévedés szintjén kapnak új specet.
-6. **Absztrakt mag, cserélhető stack-csomagok.**
-7. **Több eszközre nyitott.** A projektleírás `AGENTS.md`-ben van; a skillek, agentek és hookok
-   Claude Code-specifikusak.
-8. **Hibrid generálás.** A sablon adja a vázat és a fejezeteket, Claude tölti ki a felmérés és az
-   interjú alapján.
+1. **Lay down, then step away.** The framework works only at bootstrap time. Everything the project
+   uses is written into the project's own files and belongs to the project from then on.
+2. **No leakage in either direction.** Templates contain no data from specific projects; the project
+   gets no reference to the framework (no marketplace entry, no version marker); nothing flows back
+   from a project automatically. `leak-check.mjs` enforces this.
+3. **Thin, always-loaded context.** `AGENTS.md` stays under 200 lines and holds only facts that are
+   always true. Area-specific knowledge goes into path-scoped rules, multi-step procedures into skills.
+4. **Deterministic where possible.** What must happen every time (formatting, protecting secrets,
+   handoff snapshots) is a hook or a permission rule, not a request in a prompt.
+5. **Spec chain.** Idea → feature → tech, with lower cognitive load at each level; each skill loads
+   only the direct parent. Defects get a new spec at the level where the mistake happened.
+6. **Abstract core, swappable stack packs.**
+7. **Open to other tools.** The project description lives in `AGENTS.md`; skills, agents and hooks
+   are Claude Code specific.
+8. **Hybrid generation.** Templates provide the skeleton and headings; Claude fills them in from the
+   survey and the interview.

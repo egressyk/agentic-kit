@@ -1,20 +1,20 @@
-# 0002: Háromszintű spec-lánc
+# 0002: Three-level spec chain
 
-Dátum: 2026-12-11 · Státusz: elfogadva
+Date: 2026-12-11 · Status: accepted
 
-## Döntés
-Minden projektben `specs/idea_specs`, `specs/feature_specs`, `specs/tech_specs` mappa, a hozzájuk
-tartozó `ideaspec`, `featurespec`, `techspec` skillekkel és egy `specs/README.md` meta-fájllal.
-Fájlnév: `<szint>_<ÉÉÉÉHHNN>_<rövid-angol-név>.md`. Fejléc: `parent:`, `status:`, javításnál
-`fixes:`. Státuszok: draft, approved, implemented, superseded, rejected. A commitok és PR-ek
-`Spec: <tech spec>` sort kapnak. A specek commitolva vannak, az ideiglenes munkafájlok a
-gitignore-olt `.agent/` mappában.
+## Decision
+Every project gets `specs/idea_specs`, `specs/feature_specs` and `specs/tech_specs`, with the
+matching `ideaspec`, `featurespec` and `techspec` skills and a `specs/README.md` meta file.
+File name: `<level>_<YYYYMMDD>_<short-english-name>.md`. Header: `parent:`, `status:`, and `fixes:`
+for corrections. Statuses: draft, approved, implemented, superseded, rejected. Commits and PRs carry
+a `Spec: <tech spec>` line. Specs are committed; temporary working files live in the git-ignored
+`.agent/` folder.
 
-## Hibák
-A hiba a tévedés szintjén kap új specet: technikai hibánál új tech spec az eredeti feature alá,
-koncepcionálisnál új feature spec az eredeti idea alá, `fixes:` hivatkozással. Tiszta karbantartás
-spec nélkül mehet.
+## Defects
+A defect gets a new spec at the level of the mistake: a technical mistake gets a new tech spec under
+the original feature; a conceptual mistake gets a new feature spec under the original idea, both with
+a `fixes:` reference. Pure maintenance needs no spec.
 
-## Miért
-Érthető, agent által jól implementálható kisebb egységek; és utólag visszakereshető, miért készült
-egy adott kód.
+## Why
+Ideas become clear, agent-friendly units that are easy to implement, and the reason behind any piece
+of code can be traced back later.
