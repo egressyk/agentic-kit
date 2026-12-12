@@ -18,7 +18,8 @@ the idea spec** (the grandparent): the feature is the contract.
 2. Map the affected code. Use the `explorer` subagent for broad searches so the main context stays
    small; ask it for file paths, existing patterns and constraints, not file dumps.
 3. Ask the user only about genuine technical choices (2–3 options with a recommendation each).
-4. Write `specs/tech_specs/tech_<YYYYMMDD>_<short-english-name>.md` from
+4. Write `specs/tech_specs/<name>`, where `<name>` comes from
+   `node .claude/scripts/spec-tools.mjs next-name tech <short-english-name>`, from
    [template.md](template.md). The **first line is `parent: <feature file name>`**; `status: draft`.
    Be concrete: packages, modules, files to add or change, public interfaces and types, data
    changes, tests to write, order of steps. Each step should be small enough for one commit.

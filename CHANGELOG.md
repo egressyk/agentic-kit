@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.0 (2026-12-12)
+- Spec IDs: file names are `<level>_<YYYYMMDD>-<n>_<name>.md`; `<YYYYMMDD>-<n>` is unique within a level, `n` counts per level and day. `spec-tools.mjs next-name` assigns it. Replaces the `-2` clash suffix.
+
 ## 0.5.0 (2026-12-11)
 - Spec review gate: `spec-reviewer` agent (fresh context, level-specific checks, PASS/FAIL) and `/specreview`; findings stay in `.agent/reviews/`, specs get no review section.
 - `/approve`: the only way to approve; `spec-tools.mjs` checks review verdict on current content, parent status, acceptance criteria and F→T coverage.

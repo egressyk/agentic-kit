@@ -24,7 +24,9 @@ except `AGENTS.md`, and do not read other specs unless the user points to one.
 4. Every feature spec **must** have an `Acceptance criteria` section with at least one numbered
    criterion (`F1`, `F2`, ...). Each criterion is observable and testable by someone who did not
    write it. Do not write the file until the criteria are agreed with the user.
-5. Write each to `specs/feature_specs/feature_<YYYYMMDD>_<short-english-name>.md` from
+5. Write each to `specs/feature_specs/<name>`, where `<name>` comes from
+   `node .claude/scripts/spec-tools.mjs next-name feature <short-english-name>` (run it once per
+   file, after writing the previous one, so the numbers count up), from
    [template.md](template.md). The **first line is `parent: <idea file name>`**; `status: draft`.
 6. Tell the user the file names and the next steps for each: `/specreview` until it passes,
    `/approve`, then `/techspec <feature file name>`.

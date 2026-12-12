@@ -5,6 +5,7 @@
 //   node .claude/scripts/spec-tools.mjs gate <spec>      check approval preconditions (exit 1 on failure)
 //   node .claude/scripts/spec-tools.mjs approve <spec>   gate, then set status: approved
 //   node .claude/scripts/spec-tools.mjs tree             print the chain with statuses
+//   node .claude/scripts/spec-tools.mjs next-name <level> <short-name>   next free file name for today
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
@@ -13,7 +14,8 @@ const root = process.env.CLAUDE_PROJECT_DIR || process.cwd();
 const LEVELS = { idea: "idea_specs", feature: "feature_specs", tech: "tech_specs" };
 const PARENT_LEVEL = { feature: "idea", tech: "feature" };
 
-const levelOf = (name) => (name.match(/^(idea|feature|tech)_\d{8}_/) || [])[1];
+const levelOf = (name) => (name.match(/^(idea|feature|tech)_\d{8}-\d+_[a-z0-9-]+\.md$/) || [])[1];
+const idOf = (name) => (name.match(/^[a-z]+_(\d{8}-\d+)_/) || [])[1];
 const pathOf = (name) => { const l = levelOf(name); return l ? join(root, "specs", LEVELS[l], name) : null; };
 
 function parse(file) {
@@ -35,7 +37,8 @@ const hash = (text) => createHash("sha256").update(text.replace(/^status:.*$/m, 
 function gate(name) {
   const problems = [];
   const file = pathOf(name);
-  if (!file || !existsSync(file)) return [`spec not found: ${name}`];
+  if (!file) return [`file name does not match <level>_<YYYYMMDD>-<n>_<short-name>.md: ${name}`];
+  if (!existsSync(file)) return [`spec not found: ${name}`];
   const level = levelOf(name);
   const spec = parse(file);
   const h = spec.header;
@@ -132,9 +135,17 @@ if (cmd === "hash" && name) {
     writeFileSync(f, readFileSync(f, "utf8").replace(/^status:.*$/m, "status: approved"));
     console.log(`${name}: approved`);
   } else console.log(`${name}: ready for approval`);
+} else if (cmd === "next-name" && LEVELS[arg]) {
+  const short = (process.argv[4] || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  if (!short) { console.error("usage: spec-tools.mjs next-name <idea|feature|tech> <short-english-name>"); process.exit(2); }
+  const d = new Date();
+  const day = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+  const dir = join(root, "specs", LEVELS[arg]);
+  const used = existsSync(dir) ? readdirSync(dir).map(idOf).filter((id) => id && id.startsWith(`${day}-`)).map((id) => Number(id.split("-")[1])) : [];
+  console.log(`${arg}_${day}-${Math.max(0, ...used) + 1}_${short}.md`);
 } else if (cmd === "tree") {
   tree();
 } else {
-  console.error("usage: spec-tools.mjs hash|gate|approve <spec file> | tree");
+  console.error("usage: spec-tools.mjs hash|gate|approve <spec file> | tree | next-name <level> <short-name>");
   process.exit(2);
 }

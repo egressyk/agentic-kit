@@ -30,7 +30,8 @@ Read `specs/README.md` first for naming, header and status rules.
    - **Conflicts** and neither replaces the other → narrow one of them first. An idea with an
      unresolved conflict cannot be approved.
    If nothing relevant is found, say so in one line.
-5. Write `specs/idea_specs/idea_<YYYYMMDD>_<short-english-name>.md` from [template.md](template.md)
-   with today's date. Check the folder first for a name clash (`-2` suffix).
+5. Get the file name with `node .claude/scripts/spec-tools.mjs next-name idea <short-english-name>`
+   (it adds today's date and the next number, e.g. `idea_20261212-1_offline-sync.md`) and write
+   `specs/idea_specs/<that name>` from [template.md](template.md).
 6. Set `status: draft`. Tell the user the file name and the next steps: `/specreview <file name>`
    until it passes, then `/approve <file name>`, then `/featurespec <file name>`.

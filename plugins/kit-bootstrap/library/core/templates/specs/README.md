@@ -22,11 +22,16 @@ feature may yield several tech specs.
 
 ## File names
 
-`<level>_<YYYYMMDD>_<short-english-name>.md`, e.g. `idea_20261211_offline-sync.md`,
-`feature_20261212_offline-queue.md`, `tech_20261213_offline-queue-storage.md`.
+`<level>_<YYYYMMDD>-<n>_<short-english-name>.md`, e.g. `idea_20261212-1_offline-sync.md`,
+`feature_20261212-1_offline-queue.md`, `feature_20261212-2_conflict-resolution.md`,
+`tech_20261213-1_offline-queue-storage.md`.
 
+- `<YYYYMMDD>-<n>` is the spec's **ID**, unique within its level: `n` counts up from 1 for each
+  level and day (the second feature spec created on 2026-12-12 is `20261212-2`). Together with the
+  level (`feature 20261212-2`) it identifies a spec without its name.
+- Never pick `n` by hand: `node .claude/scripts/spec-tools.mjs next-name <level> <short-name>`
+  prints the next free file name.
 - `short-english-name`: kebab-case, 2–5 words.
-- If the same name already exists for that date, add `-2`, `-3`, ….
 
 ## Header
 

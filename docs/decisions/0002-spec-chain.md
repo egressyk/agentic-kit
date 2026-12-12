@@ -5,7 +5,8 @@ Date: 2026-12-11 · Status: accepted
 ## Decision
 Every project gets `specs/idea_specs`, `specs/feature_specs` and `specs/tech_specs`, with the
 matching `ideaspec`, `featurespec` and `techspec` skills and a `specs/README.md` meta file.
-File name: `<level>_<YYYYMMDD>_<short-english-name>.md`. Header: `parent:`, `status:`, and `fixes:`
+File name: `<level>_<YYYYMMDD>-<n>_<short-english-name>.md`, where `<YYYYMMDD>-<n>` is the spec's ID,
+unique within its level (`n` counts from 1 per level and day; see 0003). Header: `parent:`, `status:`, and `fixes:`
 for corrections. Statuses: draft, approved, implemented, superseded, rejected. Commits and PRs carry
 a `Spec: <tech spec>` line. Specs are committed; temporary working files live in the git-ignored
 `.agent/` folder.
