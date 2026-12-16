@@ -8,13 +8,13 @@
 - Install: `<!-- fill -->`
 - Build: `<!-- fill -->`
 - Test (all): `<!-- fill -->`
-- Test (one package / one file): `<!-- fill -->`
+- Test (one package or project / one test): `<!-- fill -->`
 - Lint: `<!-- fill -->`
-- Typecheck: `<!-- fill -->`
+- Typecheck: `<!-- fill: only where it is separate from the build (e.g. tsc); in compiled stacks such as .NET the build is the typecheck -->`
 
 ## Layout
 
-<!-- fill: a short map of top-level folders and, in a monorepo, each package with one line on its role. -->
+<!-- fill: a short map of top-level folders and, in a monorepo or multi-project solution, each package or project with one line on its role. -->
 
 ## Always
 
@@ -24,7 +24,7 @@
 - An implemented spec is frozen: only its `status` line may change; changes go into a new spec.
 - Feature and tech specs always have an acceptance criteria list; work is done when every criterion is verified.
 - Reference the tech spec in every implementation commit and PR: `Spec: <tech spec file name>`.
-- Run the typecheck and the tests of the packages you touched before calling work done.
+- Build (or typecheck) and test the packages or projects you touched before calling work done.
 - Keep temporary notes, plans and handoff state in `.agent/` (git-ignored), never in `specs/`.
 <!-- fill: add up to 5 project-specific "always" rules from the interview, or delete this line. -->
 

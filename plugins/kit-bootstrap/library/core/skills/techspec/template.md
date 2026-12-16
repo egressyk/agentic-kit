@@ -7,7 +7,7 @@ status: draft
 <!-- The chosen design in a few sentences, and why over the alternatives. -->
 
 ## Changes
-| Package / module | File | Change |
+| Package / project / module | File | Change |
 | --- | --- | --- |
 
 ## Interfaces and types

@@ -5,7 +5,7 @@
 | `AGENTS.md` | generated from `AGENTS.md.tmpl` | yes |
 | `CLAUDE.md` | generated from `CLAUDE.md.tmpl` | yes |
 | `.claude/settings.json` | generated from `settings.json.tmpl` (+ stack fragment) | yes |
-| `.claude/rules/*.md` | stack pack rules, one per package with `paths:` | yes |
+| `.claude/rules/*.md` | stack pack rules, one per package or project with `paths:` | yes |
 | `.claude/skills/*` | copied from `core/skills` | yes |
 | `.claude/agents/*` | copied from `core/agents` | yes |
 | `.claude/scripts/*` | copied from `core/scripts` (needs Node.js) | yes |

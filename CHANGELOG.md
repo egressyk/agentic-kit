@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 (2026-12-16)
+- .NET support: `detect.mjs` reports solutions (`.sln`/`.slnx`), projects (test projects and their framework), `global.json` SDK and test runner, repo-wide build files and suggested `dotnet` commands; `suggestedStacks` replaces `suggestedStack` and can list several packs.
+- New `dotnet` stack pack: per-project rules, C# and test rules, whitespace format-on-edit hook (`dotnet format whitespace --folder`), `dotnet` command permissions. Combinable with `ts-monorepo`.
+- Core templates are stack-neutral: "package or project", "build (or typecheck)" instead of TypeScript-only wording.
+
 ## 0.6.0 (2026-12-12)
 - Spec IDs: file names are `<level>_<YYYYMMDD>-<n>_<name>.md`; `<YYYYMMDD>-<n>` is unique within a level, `n` counts per level and day. `spec-tools.mjs next-name` assigns it. Replaces the `-2` clash suffix.
 

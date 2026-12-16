@@ -36,7 +36,7 @@ when you call it.
 - `.claude/scripts/spec-tools.mjs`: deterministic approval gate and spec tree
 - `.claude/hooks/`: reload the handoff at session start; snapshot and summary instructions before compaction; block edits to implemented specs other than their status
 - `specs/` with the three-level spec chain (idea → feature → tech) and its `specs/README.md` meta file
-- with a stack pack (`ts-monorepo`): path-scoped rules per package and a format-on-edit hook
+- with stack packs (`ts-monorepo`, `dotnet`; combinable): path-scoped rules per package or project, a format-on-edit hook and command permissions
 
 Details: [docs/principles.md](docs/principles.md); decisions: [docs/decisions/](docs/decisions/).
 
@@ -50,7 +50,8 @@ plugins/kit-bootstrap/
   scripts/detect.mjs               # repository survey (JSON)
   scripts/leak-check.mjs           # leak check
   library/core/                    # stack-independent templates, copied into the project
-  library/stacks/ts-monorepo/      # optional stack pack
+  library/stacks/ts-monorepo/      # optional stack pack: TypeScript workspaces
+  library/stacks/dotnet/           # optional stack pack: .NET solutions and projects
 docs/
 ```
 

@@ -2,7 +2,7 @@
 name: project-init
 description: Lay down the agentic development environment for the current project (AGENTS.md, CLAUDE.md, rules, skills, agents, hooks, spec chain), then step away. Run once per project.
 disable-model-invocation: true
-argument-hint: "[optional: stack name, e.g. ts-monorepo]"
+argument-hint: "[optional: stack pack name(s), e.g. ts-monorepo, dotnet]"
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(node *), Bash(git status*), Bash(git diff*), Bash(git log*), Bash(ls *), Bash(cat *)
 ---
 
@@ -33,7 +33,10 @@ unless the user asks otherwise.
 
 Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/detect.mjs"` from the project root. It prints JSON with
 package manager, workspace tool, packages, scripts (build/test/lint/typecheck/format), CI files and
-existing instruction files. Treat its output as facts; read files yourself only to fill gaps.
+existing instruction files. For .NET repositories its `dotnet` section lists solutions, projects
+(with test projects and their framework), `global.json` SDK and test runner, repo-wide build files
+and suggested `dotnet` commands. A repository can have both (e.g. a .NET API with a TypeScript
+front end): then use both sets of commands. Treat its output as facts; read files yourself only to fill gaps.
 
 If the repo is empty (new project), say so and go straight to the interview.
 
@@ -44,8 +47,10 @@ Ask only what the code cannot tell you, in one message, max 6 questions:
 - Hard constraints or no-go areas (production systems, data, licences, APIs that must not be called)?
 - Anything the agent must always or never do here?
 - Confirm the detected commands, or give the right ones.
-- Stack pack: suggest one from `library/stacks/` if detection matches (e.g. `ts-monorepo` when a
-  workspace tool is found); the user can decline. `$ARGUMENTS` may already name it.
+- Stack packs: suggest those in `suggestedStacks` (`ts-monorepo` for TypeScript with workspaces,
+  `dotnet` for solutions/projects); several can apply. Read each chosen pack's `README.md` before
+  generating. The user can decline any. `$ARGUMENTS` may already name them.
+- If `dotnet.note` is set (several solutions, or none), ask which solution or project is the entry.
 
 Wait for answers before writing.
 
@@ -67,7 +72,7 @@ Copy from `library/core/` into the project, unchanged:
 - `templates/specs/README.md` → `specs/README.md`, and create empty `specs/idea_specs/`,
   `specs/feature_specs/`, `specs/tech_specs/` (each with a `.gitkeep`).
 
-If a stack pack was chosen, also copy its `hooks/*` into `.claude/hooks/`.
+For each chosen stack pack, also copy its `hooks/*` into `.claude/hooks/`.
 
 ### 5. Generate (hybrid: template skeleton, you fill)
 
@@ -76,17 +81,20 @@ If a stack pack was chosen, also copy its `hooks/*` into `.claude/hooks/`.
   belong in skills.
 - `CLAUDE.md` from `templates/CLAUDE.md.tmpl`.
 - `.claude/settings.json` from `templates/settings.json.tmpl`: add `permissions.allow` entries for
-  the confirmed project commands (e.g. `Bash(pnpm test *)`). Merge the stack pack's
-  `settings.fragment.json` if one was chosen.
-- `.claude/rules/`: with a stack pack, create one rule per workspace package from the pack's
-  `rules/package.md.tmpl` (with `paths:` set to that package), and copy the pack's general rules.
+  the confirmed project commands (e.g. `Bash(pnpm test *)`, `Bash(dotnet test*)`). Merge each chosen
+  pack's `settings.fragment.json` (concatenate arrays, no duplicates).
+- `.claude/rules/`: for each chosen pack, follow its `README.md` table: one rule per workspace
+  package or per project from its `*.md.tmpl` (with `paths:` set to that folder), and copy its
+  general rules. In a large solution (more than ~15 projects), ask before writing one rule per
+  project; group by folder instead if the user prefers.
 - Append `templates/gitignore.snippet` to `.gitignore` (create it if missing), without duplicates.
 
 ### 6. Verify
 
 - Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/leak-check.mjs"` from the project root. It fails on
   framework references, plugin paths, and unfilled `<!-- fill:` markers. Fix every finding.
-- Run each confirmed command once if it is cheap (typecheck, lint, a single test package); report
+- Run each confirmed command once if it is cheap (typecheck or build, lint, a single test package or
+  project); report
   which ones work. Do not "fix" the project's code here.
 - Report the always-loaded size: line count of `AGENTS.md` + `CLAUDE.md` + rules without `paths:`.
 
