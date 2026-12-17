@@ -10,7 +10,7 @@
 4. **Deterministic where possible.** What must happen every time (formatting, protecting secrets,
    handoff snapshots) is a hook or a permission rule, not a request in a prompt.
 5. **Spec chain.** Idea → feature → tech, with lower cognitive load at each level; each skill loads
-   only the direct parent. Defects get a new spec at the level where the mistake happened.
+   only the direct parent spec (feature and tech skills may also read the code; see ADR 0005). Defects get a new spec at the level where the mistake happened.
 6. **Abstract core, swappable stack packs.**
 7. **Open to other tools.** The project description lives in `AGENTS.md`; skills, agents and hooks
    are Claude Code specific.

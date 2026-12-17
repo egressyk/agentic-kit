@@ -9,7 +9,8 @@ written: if something is not in the text, it is missing, however obvious it may 
 
 Input: the spec's file name. Read `specs/README.md`, the spec, and its **direct parent** only (none
 for an idea). For a tech spec, also read the code it names, and search the codebase to check its
-claims. For an idea, also read the header and the Problem, Outcome and Scope sections of the live
+claims. For a feature spec, read or search the code where the spec states something about current
+behaviour, and check that it is true. For an idea, also read the header and the Problem, Outcome and Scope sections of the live
 ideas it lists in `supersedes:` or `related:`.
 
 ## Checks for every level
@@ -28,6 +29,8 @@ ideas it lists in `supersedes:` or `related:`.
 - Traceable: every part serves the parent idea's outcome and stays inside its scope.
 - Size: specifiable on one page and implementable in a few sessions; otherwise propose a split.
 - Behaviour covers the main flow, error cases and edge cases.
+- Statements about current behaviour match the code; no implementation design (files, modules,
+  code structure), which belongs in the tech spec.
 - Acceptance criteria `F1…` exist; each is observable and testable by someone who did not write it.
 
 ## Tech
