@@ -91,8 +91,11 @@ write (/ideaspec, /featurespec, /techspec) ─▶ /specreview ─FAIL─▶ chan
   spec and its direct parent (and, for tech specs, the code). Its verdict and findings go to
   `.agent/reviews/<spec file name>` (git-ignored). Specs never get a review section: while a spec
   fails review it is changed until it passes.
-- `/approve` is the only way to set `approved`. It runs `.claude/scripts/spec-tools.mjs`, which
-  refuses unless: the spec is `draft`; the last review is `PASS` and was made on the current
+- Only the user approves, in one of two ways: typing `/approve <spec>`, or clicking `Approve` when
+  Claude asks with a question that names the spec (offered after a `PASS` review). Both run
+  `.claude/scripts/spec-tools.mjs approve`; for the click, the `approval-gate` hook runs it after the
+  user's answer. Claude cannot run it itself, and hooks block editing `status: approved` by hand.
+  The script refuses unless: the spec is `draft`; the last review is `PASS` and was made on the current
   content; the parent is `approved` or `implemented`; acceptance criteria exist; every `F` of the
   parent feature is covered by a `T`; every `supersedes:`, `fixes:` and `related:` file exists.
 - `/specstatus` prints the whole chain as a tree with statuses and review state.
@@ -107,13 +110,13 @@ user asks.
 
 | Status | Meaning | Next allowed |
 | --- | --- | --- |
-| `draft` | Being written, reviewed and changed | `approved` (only via `/approve`), `rejected` |
+| `draft` | Being written, reviewed and changed | `approved` (only by the user: `/approve` or the `Approve` button), `rejected` |
 | `approved` | Agreed; the next level may start from it | `implemented`, `superseded` |
 | `implemented` | Merged into the codebase (tech specs; features/ideas when all children are) | `superseded` |
 | `superseded` | Replaced by a newer spec (usually a fix); keep the file | – |
 | `rejected` | Decided against; keep the file for the record | – |
 
-A next-level spec can only start from an `approved` parent. Only the user approves, with `/approve`.
+A next-level spec can only start from an `approved` parent. Only the user approves, with `/approve` or the `Approve` button.
 
 ## Defects
 

@@ -4,6 +4,9 @@
 //   node .claude/scripts/spec-tools.mjs hash <spec>      content hash used by reviews
 //   node .claude/scripts/spec-tools.mjs gate <spec>      check approval preconditions (exit 1 on failure)
 //   node .claude/scripts/spec-tools.mjs approve <spec>   gate, then set status: approved
+//     (only the user starts this: /approve, or the approval hook after an "Approve" click; Claude's
+//     own Bash calls to it are blocked by .claude/hooks/approval-gate.mjs)
+//   --no-fail   exit 0 even when the gate fails (problems are still printed); used by /approve
 //   node .claude/scripts/spec-tools.mjs tree             print the chain with statuses
 //   node .claude/scripts/spec-tools.mjs next-name <level> <short-name>   next free file name for today
 import { createHash } from "node:crypto";
@@ -117,7 +120,10 @@ function tree() {
   roots.sort().forEach((f) => print(f, 0));
 }
 
-const [cmd, arg] = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const noFail = argv.includes("--no-fail");
+const [cmd, arg, arg2] = argv.filter((a) => a !== "--no-fail");
+const fail = (code) => process.exit(noFail ? 0 : code);
 const name = arg ? basename(arg) : null;
 if (cmd === "hash" && name) {
   const f = pathOf(name);
@@ -128,7 +134,7 @@ if (cmd === "hash" && name) {
   if (problems.length) {
     console.log(`${name}: not ready for approval`);
     problems.forEach((p) => console.log(`  - ${p}`));
-    process.exit(1);
+    fail(1);
   }
   if (cmd === "approve") {
     const f = pathOf(name);
@@ -136,7 +142,7 @@ if (cmd === "hash" && name) {
     console.log(`${name}: approved`);
   } else console.log(`${name}: ready for approval`);
 } else if (cmd === "next-name" && LEVELS[arg]) {
-  const short = (process.argv[4] || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const short = (arg2 || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   if (!short) { console.error("usage: spec-tools.mjs next-name <idea|feature|tech> <short-english-name>"); process.exit(2); }
   const d = new Date();
   const day = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
@@ -146,6 +152,6 @@ if (cmd === "hash" && name) {
 } else if (cmd === "tree") {
   tree();
 } else {
-  console.error("usage: spec-tools.mjs hash|gate|approve <spec file> | tree | next-name <level> <short-name>");
-  process.exit(2);
+  console.error("usage: spec-tools.mjs hash|gate|approve <spec file> [--no-fail] | tree | next-name <level> <short-name>");
+  fail(2);
 }

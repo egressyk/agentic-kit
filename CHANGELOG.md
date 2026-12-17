@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0 (2026-12-17)
+- Spec approval by button: after a `PASS` review Claude asks with `AskUserQuestion` ("Approve <spec>?", `Approve` / `Not yet`). When the user clicks `Approve`, a new `PostToolUse` hook (`approval-gate.mjs`, run through `approval-gate.sh`) runs the approval gate and sets the status; Claude only reports the result. Typing `/approve <spec>` still works.
+- Approval stays human-only, now enforced by hooks: Claude's own `spec-tools.mjs approve` calls and `AskUserQuestion` calls with pre-filled answers on an approval question are blocked, and `protect-specs.mjs` blocks any edit that sets `status: approved`. `/approve` runs the script as an injected command when the user types it (`--no-fail` keeps the problems visible).
+
 ## 0.7.0 (2026-12-16)
 - .NET support: `detect.mjs` reports solutions (`.sln`/`.slnx`), projects (test projects and their framework), `global.json` SDK and test runner, repo-wide build files and suggested `dotnet` commands; `suggestedStacks` replaces `suggestedStack` and can list several packs.
 - New `dotnet` stack pack: per-project rules, C# and test rules, whitespace format-on-edit hook (`dotnet format whitespace --folder`), `dotnet` command permissions. Combinable with `ts-monorepo`.
