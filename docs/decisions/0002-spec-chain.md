@@ -1,6 +1,6 @@
 # 0002: Three-level spec chain
 
-Date: 2026-12-11 · Status: accepted
+Date: 2026-12-11 · Status: accepted (amended by 0005: feature specs may read the code)
 
 ## Decision
 Every project gets `specs/idea_specs`, `specs/feature_specs` and `specs/tech_specs`, with the

@@ -14,10 +14,11 @@ Each level narrows the problem and lowers the cognitive load of the next one:
 | Level | Folder | Skill | Answers | Reads (context) |
 | --- | --- | --- | --- | --- |
 | Idea | `idea_specs/` | `/ideaspec` | Why, for whom, what outcome? | The user's idea, questions and answers |
-| Feature | `feature_specs/` | `/featurespec` | What exactly, in digestible pieces? | One approved idea spec |
+| Feature | `feature_specs/` | `/featurespec` | What exactly, in digestible pieces? | One approved idea spec + the codebase where needed (read-only, no design) |
 | Tech | `tech_specs/` | `/techspec` | How, down to code organisation? | One approved feature spec + the codebase (not the idea) |
 
-A skill loads only the direct parent, never the grandparent. An idea may yield several features; a
+Of the specs, a skill loads only the direct parent, never the grandparent. Reading code is separate:
+`/featurespec` and `/techspec` may read the codebase; only the tech spec decides code organisation. An idea may yield several features; a
 feature may yield several tech specs.
 
 ## File names
