@@ -14,8 +14,8 @@ unless the tech spec is ambiguous; then read the parent feature only.
 
 1. Write a short working plan to `.agent/work/<tech spec name>.md` (git-ignored): the spec's steps
    as a checklist. Update it as you go; it is what `/handoff` and `/resume` rely on.
-2. For each step: change the code, add or update the tests the spec lists, run the typecheck and the
-   tests of the touched packages (`AGENTS.md` has the commands). Use the `test-runner` subagent for
+2. For each step: change the code, add or update the tests the spec lists, build (or typecheck) and test the
+   touched packages or projects (`AGENTS.md` has the commands). Use the `test-runner` subagent for
    long runs.
 3. Commit per step when the user wants commits. Every commit message ends with
    `Spec: <tech spec file name>`.
