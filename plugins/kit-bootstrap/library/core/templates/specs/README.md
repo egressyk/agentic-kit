@@ -15,7 +15,7 @@ Each level narrows the problem and lowers the cognitive load of the next one:
 | --- | --- | --- | --- | --- |
 | Idea | `idea_specs/` | `/ideaspec` | Why, for whom, what outcome? | The user's idea, questions and answers |
 | Feature | `feature_specs/` | `/featurespec` | What exactly, in digestible pieces? | One approved idea spec + the codebase where needed (read-only, no design) |
-| Tech | `tech_specs/` | `/techspec` | How, down to code organisation? | One approved feature spec + the codebase (not the idea) |
+| Tech | `tech_specs/` | `/techspec` | How: decisions, files, interfaces, tests? | One approved feature spec + the codebase (not the idea) |
 
 Of the specs, a skill loads only the direct parent, never the grandparent. Reading code is separate:
 `/featurespec` and `/techspec` may read the codebase; only the tech spec decides code organisation. An idea may yield several features; a
@@ -90,8 +90,17 @@ write (/ideaspec, /featurespec, /techspec) ─▶ /specreview ─FAIL─▶ chan
 
 - `/specreview` runs an independent `spec-reviewer` subagent with fresh context: it sees only the
   spec and its direct parent (and, for tech specs, the code). Its verdict and findings go to
-  `.agent/reviews/<spec file name>` (git-ignored). Specs never get a review section: while a spec
-  fails review it is changed until it passes.
+  `.agent/reviews/<spec file name>` (git-ignored, but kept: `/implement` reads it). Specs never get
+  a review section: while a spec fails review it is changed until it passes.
+- Reviews converge: a `FAIL` is fixed in one pass, and the re-review checks those findings and the
+  changed text only. Two rounds are the norm; a third needs the user's go-ahead (a click on
+  `Run round 3`), and so does every further round. `spec-tools.mjs round` counts the rounds and the
+  review file records `round: <n>`; a hook refuses a review file with the wrong or a disallowed round.
+- Only blocking problems are HIGH. MEDIUM and LOW findings are carried into `/implement`, not fixed
+  in the spec.
+- Tech specs are written just in time, one feature ahead of the implementation, and stay lean:
+  decisions, changed files, public interfaces, data, risks, tests. Internal mechanics are left to
+  the code.
 - Only the user approves, in one of two ways: typing `/approve <spec>`, or clicking `Approve` when
   Claude asks with a question that names the spec (offered after a `PASS` review). Both run
   `.claude/scripts/spec-tools.mjs approve`; for the click, the `approval-gate` hook runs it after the

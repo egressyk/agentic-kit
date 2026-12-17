@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0 (2026-12-17)
+- Converging spec reviews. `spec-reviewer` has a re-review mode (input `previous review: <path>`): it checks the earlier CRITICAL/HIGH findings and looks for new blocking problems only in changed text, without a new search for MEDIUM/LOW detail. Stricter severity rules (HIGH only for a wrong design direction, an uncovered parent criterion, an untestable requirement, a conflict between sections, or an open security, data-loss or irreversible side-effect risk); a gap in internal mechanics of a tech spec is at most MEDIUM. At most 12 findings (was 20).
+- `/specreview`: a `FAIL` is fixed in one pass, then re-reviewed. Two rounds are the norm; after that Claude stops and asks (`Run round <n>`, split the spec, spike first, raise to parent). Rounds are counted by the machine: review files carry `round: <n>`, `spec-tools.mjs round` gives the next number and refuses a round beyond the norm without the user's go-ahead, `protect-specs.mjs` refuses review files with a wrong or disallowed round, and only the user's click on `Run round <n>` records a go-ahead (`approval-gate.mjs` runs `spec-tools.mjs allow-round`; Claude's own calls are blocked). On `PASS` it reports how many MEDIUM/LOW findings stay open. `/approve` is unchanged.
+- Review files in `.agent/reviews/` are kept: `/implement` adds their open MEDIUM/LOW findings to the working plan and settles them in code and tests.
+- `/techspec`: just in time (only the feature implemented next) and lean (decisions, files, public interfaces, data, risks, tests; no internal mechanics). Unverified framework behaviour is settled by a throwaway spike or written as "verify in step N" with a fallback. Later specs of the same pattern refer to the first one. Split guide: more than about 8 `T` criteria or 7 steps, or more than one concern.
+- `specs/README.md`, `AGENTS.md` template and ADR 0006 updated.
+
 ## 0.9.0 (2026-12-17)
 - `featurespec` may read the codebase (read-only, as needed, e.g. through the `explorer` agent) to ground behaviour in what already exists. It still loads only the parent idea among the specs, and the feature spec still describes behaviour, not implementation. `spec-reviewer` checks a feature spec's claims about current behaviour against the code and flags implementation design in it. `specs/README.md`, principles and ADR 0005 updated.
 

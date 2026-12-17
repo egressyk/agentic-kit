@@ -76,9 +76,11 @@ Copy from `library/core/` into the project, unchanged:
 - `agents/*` → `.claude/agents/*`
 - `scripts/*` → `.claude/scripts/*`
 - `hooks/*` → `.claude/hooks/*` (keep them executable: `chmod +x`). `protect-specs.sh` runs `protect-specs.mjs` and
-  fails closed without Node.js: spec files cannot be edited until Node.js is installed.
+  fails closed without Node.js: spec files cannot be edited until Node.js is installed. It also
+  checks the `round:` line of review files in `.agent/reviews/`.
   `approval-gate.sh` runs `approval-gate.mjs`, which lets the user approve a spec by clicking `Approve`
-  and blocks Claude from approving on its own.
+  and blocks Claude from approving on its own; it also records the user's go-ahead for a review round
+  beyond the norm (`Run round <n>`).
 - `templates/specs/README.md` → `specs/README.md`, and create empty `specs/idea_specs/`,
   `specs/feature_specs/`, `specs/tech_specs/` (each with a `.gitkeep`).
 
