@@ -13,7 +13,9 @@ unless the tech spec is ambiguous; then read the parent feature only.
 ## Steps
 
 1. Write a short working plan to `.agent/work/<tech spec name>.md` (git-ignored): the spec's steps
-   as a checklist. Update it as you go; it is what `/handoff` and `/resume` rely on.
+   as a checklist. Add the open MEDIUM and LOW findings from `.agent/reviews/<tech spec name>` under
+   the step they belong to; settle them in the code and its tests, not in the spec. Update the plan
+   as you go; it is what `/handoff` and `/resume` rely on.
 2. For each step: change the code, add or update the tests the spec lists, build (or typecheck) and test the
    touched packages or projects (`AGENTS.md` has the commands). Use the `test-runner` subagent for
    long runs.
