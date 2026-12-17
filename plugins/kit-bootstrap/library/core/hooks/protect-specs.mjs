@@ -1,6 +1,9 @@
 #!/usr/bin/env node
-// PreToolUse (Edit|Write|MultiEdit): once a spec has been implemented (status implemented or
-// superseded), only its status line may change. Any other change must go into a new spec.
+// PreToolUse (Edit|Write|MultiEdit): guards spec files.
+//   - Once a spec has been implemented (status implemented or superseded), only its status line may
+//     change. Any other change must go into a new spec.
+//   - No edit may set `status: approved`: only the user approves, through /approve or an "Approve"
+//     click (see approval-gate.mjs), and both write the status through spec-tools.mjs, not this tool.
 // Exit 2 blocks the tool call; stderr is shown to Claude as the reason.
 import { existsSync, readFileSync } from "node:fs";
 import { resolve, relative } from "node:path";
@@ -15,11 +18,11 @@ const root = process.env.CLAUDE_PROJECT_DIR || input?.cwd || process.cwd();
 if (!ti.file_path) process.exit(0);
 const abs = resolve(root, ti.file_path);
 const rel = relative(root, abs).split("\\").join("/");
-if (!SPEC_RE.test(rel) || !existsSync(abs)) process.exit(0);
+if (!SPEC_RE.test(rel)) process.exit(0);
 
-const before = readFileSync(abs, "utf8");
-const status = (before.match(/^status:\s*([a-z-]+)/m) || [])[1];
-if (!FROZEN.has(status)) process.exit(0);
+const before = existsSync(abs) ? readFileSync(abs, "utf8") : ""; // "" for a new spec file
+const statusOf = (t) => (t.match(/^status:\s*([a-z-]+)/m) || [])[1];
+const status = statusOf(before);
 
 const applyEdit = (text, e) => {
   if (typeof e.old_string !== "string" || typeof e.new_string !== "string") return null;
@@ -33,6 +36,16 @@ else if (Array.isArray(ti.edits)) {
   after = before;
   for (const e of ti.edits) { after = applyEdit(after, e); if (after === null) break; }
 } else after = applyEdit(before, ti);
+
+if (after !== null && status !== "approved" && statusOf(after) === "approved") {
+  process.stderr.write(
+    `${rel}: setting "status: approved" by editing is blocked. Only the user approves: they type ` +
+    `/approve ${rel.split("/").pop()}, or you ask with AskUserQuestion (question names the spec file, one option ` +
+    `labelled "Approve") and they click it. See specs/README.md.\n`
+  );
+  process.exit(2);
+}
+if (!FROZEN.has(status)) process.exit(0);
 
 const strip = (t) => t.replace(/^status:.*$/m, "status:");
 if (after !== null && strip(after) === strip(before)) process.exit(0);

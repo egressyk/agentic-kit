@@ -24,4 +24,8 @@ Input: one spec file name (`$ARGUMENTS`) in `specs/*_specs/` with `status: draft
 5. On `FAIL`: work through the CRITICAL and HIGH findings with the user, change the spec, and run
    `/specreview` again. Repeat until it passes. MEDIUM and LOW findings are the user's call.
    The spec itself never gets a review section; the review only gates it.
-6. On `PASS`: tell the user the spec can be approved with `/approve <file name>`.
+6. On `PASS`: offer the approval as a button. Call `AskUserQuestion` with one question that names the
+   spec file, e.g. "Approve <file name>?", and the options `Approve` and `Not yet`. Do not fill in
+   `answers`. If the user clicks `Approve`, the approval hook runs the gate and sets the status, and
+   its result arrives with the tool result: report it and name the next step as `/approve` does.
+   Never approve any other way; the user can also type `/approve <file name>`.

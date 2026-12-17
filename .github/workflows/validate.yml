@@ -11,5 +11,5 @@ jobs:
       - run: npm install -g @anthropic-ai/claude-code
       - run: claude plugin validate . --strict
       - run: claude plugin validate ./plugins/kit-bootstrap --strict
-      - run: node --check plugins/kit-bootstrap/scripts/detect.mjs && node --check plugins/kit-bootstrap/scripts/leak-check.mjs && node --check plugins/kit-bootstrap/library/core/hooks/protect-specs.mjs && node --check plugins/kit-bootstrap/library/core/scripts/spec-tools.mjs && for f in plugins/kit-bootstrap/library/stacks/*/hooks/*.mjs; do node --check "$f"; done
+      - run: node --check plugins/kit-bootstrap/scripts/detect.mjs && node --check plugins/kit-bootstrap/scripts/leak-check.mjs && node --check plugins/kit-bootstrap/library/core/hooks/protect-specs.mjs && node --check plugins/kit-bootstrap/library/core/hooks/approval-gate.mjs && node --check plugins/kit-bootstrap/library/core/scripts/spec-tools.mjs && for f in plugins/kit-bootstrap/library/stacks/*/hooks/*.mjs; do node --check "$f"; done
       - run: bash -n plugins/kit-bootstrap/library/core/hooks/*.sh
