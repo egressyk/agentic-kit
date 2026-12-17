@@ -9,8 +9,12 @@ argument-hint: "<idea spec file name>"
 Input: exactly one idea spec, named in `$ARGUMENTS` (file name in `specs/idea_specs/`). If none is
 given, list ideas with `status: approved` and ask which one.
 
-Read `specs/README.md` for the rules. Load **only** the parent idea spec; do not read the codebase
-except `AGENTS.md`, and do not read other specs unless the user points to one.
+Read `specs/README.md` for the rules. Of the specs, load **only** the parent idea spec; do not read
+other specs unless the user points to one. You may read the codebase where it helps to pin down
+behaviour: what already exists, current flows, terms and constraints a feature must fit (use the
+`explorer` agent for broad searches to keep the context small). The feature spec still says *what*
+the user gets, not *how* it is built: no file names, modules or code design (that is the tech
+spec's job). If you state something about current behaviour, check it in the code first.
 
 ## Steps
 
