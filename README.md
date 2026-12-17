@@ -29,6 +29,8 @@ when you call it.
 
 ## What the project gets
 
+Requires Node.js (LTS) on every developer machine, also in non-JavaScript projects (e.g. .NET): the bootstrap, the spec tools and the spec protection hook run on it. Without Node.js the bootstrap stops, and spec files cannot be edited.
+
 - `AGENTS.md` (project description, max. 200 lines) and `CLAUDE.md` (imports `AGENTS.md`)
 - `.claude/settings.json`: permissions and hooks
 - `.claude/skills/`: `intake`, `ideaspec`, `featurespec`, `techspec`, `specreview`, `approve`, `specstatus`, `bugspec`, `implement`, `handoff`, `resume`

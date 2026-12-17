@@ -29,6 +29,15 @@ unless the user asks otherwise.
 
 ## Steps
 
+### 0. Prerequisite: Node.js
+
+Run `node --version`. The survey script, the spec protection hook and the spec tools all need
+Node.js (any current LTS, 20 or newer), also in non-JavaScript projects such as .NET. If it is
+missing or older, stop and tell the user to install it (e.g. `winget install OpenJS.NodeJS.LTS`,
+`brew install node`, or their package manager), then run this skill again. Mention that the
+project's other developers need it too; it goes into `AGENTS.md` under Commands as a prerequisite
+when the project is not a JavaScript project.
+
 ### 1. Survey (deterministic)
 
 Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/detect.mjs"` from the project root. It prints JSON with
@@ -66,9 +75,8 @@ Copy from `library/core/` into the project, unchanged:
 - `skills/*` → `.claude/skills/*`
 - `agents/*` → `.claude/agents/*`
 - `scripts/*` → `.claude/scripts/*`
-- `hooks/*` → `.claude/hooks/*` (keep them executable: `chmod +x`). `protect-specs.mjs` and
-  `scripts/spec-tools.mjs` need Node.js on the machine; if `node` is not available, tell the user
-  that the hook and `/approve`, `/specstatus` will not work until Node.js is installed.
+- `hooks/*` → `.claude/hooks/*` (keep them executable: `chmod +x`). `protect-specs.sh` runs `protect-specs.mjs` and
+  fails closed without Node.js: spec files cannot be edited until Node.js is installed.
 - `templates/specs/README.md` → `specs/README.md`, and create empty `specs/idea_specs/`,
   `specs/feature_specs/`, `specs/tech_specs/` (each with a `.gitkeep`).
 
