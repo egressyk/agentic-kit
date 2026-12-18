@@ -4,7 +4,10 @@ status: draft
 # Tech: <title>
 
 ## Approach
-<!-- The chosen design in a few sentences, and why over the alternatives. -->
+<!-- The chosen design in a few sentences, and why over the alternatives. Decisions only: internal
+mechanics belong to the code and its tests. Unverified framework behaviour: "verify in step N",
+with a fallback. If this follows the pattern of an earlier tech spec, name it and describe only
+the differences. -->
 
 ## Changes
 | Package / project / module | File | Change |

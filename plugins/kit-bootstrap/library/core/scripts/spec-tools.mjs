@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 // Deterministic helpers for the spec chain. No network, reads specs/ and .agent/reviews/ only;
-// writes only the status line in `approve`.
+// writes only the status line in `approve` and the go-ahead file in `allow-round`.
 //   node .claude/scripts/spec-tools.mjs hash <spec>      content hash used by reviews
+//   node .claude/scripts/spec-tools.mjs round <spec>     number of the next review round and the previous
+//     review's path; exit 1 when that round needs the user's go-ahead (more than ROUND_NORM rounds)
+//   node .claude/scripts/spec-tools.mjs allow-round <spec> <n>   record the user's go-ahead for rounds up to n
+//     (only the approval hook runs it, after the user clicks "Run round <n>"; Claude's own calls are blocked)
 //   node .claude/scripts/spec-tools.mjs gate <spec>      check approval preconditions (exit 1 on failure)
 //   node .claude/scripts/spec-tools.mjs approve <spec>   gate, then set status: approved
 //     (only the user starts this: /approve, or the approval hook after an "Approve" click; Claude's
@@ -10,12 +14,13 @@
 //   node .claude/scripts/spec-tools.mjs tree             print the chain with statuses
 //   node .claude/scripts/spec-tools.mjs next-name <level> <short-name>   next free file name for today
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 
 const root = process.env.CLAUDE_PROJECT_DIR || process.cwd();
 const LEVELS = { idea: "idea_specs", feature: "feature_specs", tech: "tech_specs" };
 const PARENT_LEVEL = { feature: "idea", tech: "feature" };
+const ROUND_NORM = 2; // the first review plus one re-review; every further round needs the user's go-ahead
 
 const levelOf = (name) => (name.match(/^(idea|feature|tech)_\d{8}-\d+_[a-z0-9-]+\.md$/) || [])[1];
 const idOf = (name) => (name.match(/^[a-z]+_(\d{8}-\d+)_/) || [])[1];
@@ -86,6 +91,20 @@ function gate(name) {
   return problems;
 }
 
+const reviewPath = (name) => join(root, ".agent", "reviews", name);
+const goAheadPath = (name) => `${reviewPath(name)}.go-ahead`;
+const roundOf = (reviewText) => Number((reviewText.match(/^round:\s*(\d+)/m) || [])[1] || 1);
+
+// The next review round of a spec: 1 without a previous review, else the previous round + 1.
+function nextRound(name) {
+  const r = reviewPath(name);
+  const previous = existsSync(r) ? roundOf(readFileSync(r, "utf8")) : 0;
+  const g = goAheadPath(name);
+  const allowed = existsSync(g) ? Number((readFileSync(g, "utf8").match(/^rounds:\s*(\d+)/m) || [])[1] || 0) : 0;
+  const round = previous + 1;
+  return { round, previous: previous ? `.agent/reviews/${name}` : null, ok: round <= Math.max(ROUND_NORM, allowed) };
+}
+
 function tree() {
   const all = {};
   for (const [level, dir] of Object.entries(LEVELS)) {
@@ -99,7 +118,7 @@ function tree() {
         const t = readFileSync(r, "utf8");
         const v = (t.match(/^verdict:\s*(\S+)/m) || [])[1];
         const fresh = (t.match(/^sha256:\s*(\S+)/m) || [])[1] === hash(s.text);
-        review = `review ${v ?? "?"}${fresh ? "" : " (stale)"}`;
+        review = `review ${v ?? "?"}, round ${roundOf(t)}${fresh ? "" : " (stale)"}`;
       }
       all[f] = { level, status: s.header.status ?? "?", parent: s.header.parent, review, children: [] };
     }
@@ -141,6 +160,24 @@ if (cmd === "hash" && name) {
     writeFileSync(f, readFileSync(f, "utf8").replace(/^status:.*$/m, "status: approved"));
     console.log(`${name}: approved`);
   } else console.log(`${name}: ready for approval`);
+} else if (cmd === "round" && name) {
+  const f = pathOf(name);
+  if (!f || !existsSync(f)) { console.error(`spec not found: ${name}`); process.exit(1); }
+  const { round, previous, ok } = nextRound(name);
+  console.log(`round: ${round}`);
+  if (previous) console.log(`previous review: ${previous}`);
+  if (!ok) {
+    console.log(`  - round ${round} needs the user's go-ahead: ${ROUND_NORM} rounds are the norm. Stop, show the open ` +
+      `findings, and ask with AskUserQuestion naming the spec, with an option labelled "Run round ${round}" ` +
+      `(see /specreview). Do not review again until the user clicks it.`);
+    fail(1);
+  }
+} else if (cmd === "allow-round" && name && /^\d+$/.test(arg2 || "")) {
+  const f = pathOf(name);
+  if (!f || !existsSync(f)) { console.error(`spec not found: ${name}`); process.exit(1); }
+  mkdirSync(join(root, ".agent", "reviews"), { recursive: true });
+  writeFileSync(goAheadPath(name), `spec: ${name}\nrounds: ${arg2}\n`);
+  console.log(`${name}: the user allowed review rounds up to ${arg2}`);
 } else if (cmd === "next-name" && LEVELS[arg]) {
   const short = (arg2 || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   if (!short) { console.error("usage: spec-tools.mjs next-name <idea|feature|tech> <short-english-name>"); process.exit(2); }
@@ -152,6 +189,6 @@ if (cmd === "hash" && name) {
 } else if (cmd === "tree") {
   tree();
 } else {
-  console.error("usage: spec-tools.mjs hash|gate|approve <spec file> [--no-fail] | tree | next-name <level> <short-name>");
+  console.error("usage: spec-tools.mjs hash|gate|approve|round <spec file> [--no-fail] | allow-round <spec file> <n> | tree | next-name <level> <short-name>");
   fail(2);
 }

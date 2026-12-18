@@ -19,9 +19,9 @@
 
 ## Always
 
-- Work from a spec. New behaviour starts with `/ideaspec`, then `/featurespec`, then `/techspec`; implementation follows an approved tech spec (`/implement`). Defects start with `/bugspec`. See `specs/README.md`.
+- Work from a spec. New behaviour starts with `/ideaspec`, then `/featurespec`, then `/techspec`; implementation follows an approved tech spec (`/implement`; the code is written by the `implementer` subagent on Sonnet unless the user asks to implement in the main session). Defects start with `/bugspec`. See `specs/README.md`.
 - Pure maintenance (dependency bumps, formatting, typos) needs no spec.
-- A spec is approved only by the user after `/specreview` passes: they type `/approve <spec>` or click `Approve` in an `AskUserQuestion` that names the spec. Never set `status: approved` yourself (hooks block it).
+- A spec is approved only by the user after `/specreview` passes: they type `/approve <spec>` or click `Approve` in an `AskUserQuestion` that names the spec. Never set `status: approved` yourself (hooks block it). Two review rounds are the norm; a third needs the user's go-ahead.
 - An implemented spec is frozen: only its `status` line may change; changes go into a new spec.
 - Feature and tech specs always have an acceptance criteria list; work is done when every criterion is verified.
 - Reference the tech spec in every implementation commit and PR: `Spec: <tech spec file name>`.
