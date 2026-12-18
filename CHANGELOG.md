@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.0 (2026-12-18)
+- `/implement` delegates by default: a new `implementer` agent (`model: sonnet`; Read, Edit, Write, Grep, Glob, Bash) writes the code and tests of each step with fresh context and reports status (`done` / `blocked` / `failed`), changed files, checks and proven `T` criteria. The main session plans, checks the diff, ticks criteria, runs the `reviewer` and commits; the `implementer` never edits specs or commits, and stops on a contradiction with the spec.
+- Implementing in the main session stays possible when the user asks for it. Claude passes no model override unless asked; a project changes its default in the `model:` line of `.claude/agents/implementer.md`. ADR 0007.
+
 ## 0.10.0 (2026-12-17)
 - Converging spec reviews. `spec-reviewer` has a re-review mode (input `previous review: <path>`): it checks the earlier CRITICAL/HIGH findings and looks for new blocking problems only in changed text, without a new search for MEDIUM/LOW detail. Stricter severity rules (HIGH only for a wrong design direction, an uncovered parent criterion, an untestable requirement, a conflict between sections, or an open security, data-loss or irreversible side-effect risk); a gap in internal mechanics of a tech spec is at most MEDIUM. At most 12 findings (was 20).
 - `/specreview`: a `FAIL` is fixed in one pass, then re-reviewed. Two rounds are the norm; after that Claude stops and asks (`Run round <n>`, split the spec, spike first, raise to parent). Rounds are counted by the machine: review files carry `round: <n>`, `spec-tools.mjs round` gives the next number and refuses a round beyond the norm without the user's go-ahead, `protect-specs.mjs` refuses review files with a wrong or disallowed round, and only the user's click on `Run round <n>` records a go-ahead (`approval-gate.mjs` runs `spec-tools.mjs allow-round`; Claude's own calls are blocked). On `PASS` it reports how many MEDIUM/LOW findings stay open. `/approve` is unchanged.

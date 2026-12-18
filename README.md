@@ -34,7 +34,7 @@ Requires Node.js (LTS) on every developer machine, also in non-JavaScript projec
 - `AGENTS.md` (project description, max. 200 lines) and `CLAUDE.md` (imports `AGENTS.md`)
 - `.claude/settings.json`: permissions and hooks
 - `.claude/skills/`: `intake`, `ideaspec`, `featurespec`, `techspec`, `specreview`, `approve`, `specstatus`, `bugspec`, `implement`, `handoff`, `resume`
-- `.claude/agents/`: `explorer`, `spec-reviewer`, `reviewer`, `test-runner`
+- `.claude/agents/`: `explorer`, `spec-reviewer`, `implementer` (Sonnet; writes the code for `/implement`), `reviewer`, `test-runner`
 - `.claude/scripts/spec-tools.mjs`: deterministic approval gate, review round counter and spec tree
 - `.claude/hooks/`: reload the handoff at session start; snapshot and summary instructions before compaction; block edits to implemented specs other than their status; keep approval with the user (`/approve` or an `Approve` click, never Claude itself)
 - `specs/` with the three-level spec chain (idea → feature → tech) and its `specs/README.md` meta file

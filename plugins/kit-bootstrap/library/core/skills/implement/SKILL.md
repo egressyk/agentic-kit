@@ -10,18 +10,28 @@ Input: one tech spec in `specs/tech_specs/` (`$ARGUMENTS`). Its `status` must be
 not, stop and say so. Load the tech spec and the code it names. Do not load the feature or idea spec
 unless the tech spec is ambiguous; then read the parent feature only.
 
+By default the code is written by the `implementer` subagent (Sonnet, fresh context per step); this
+session plans, checks, reviews and commits. Implement in this session instead only when the user asks
+for it (e.g. "implement inline" or "without subagent"). Do not pass a `model` when starting the
+`implementer` unless the user asks for another model; the project's default lives in the `model:`
+line of `.claude/agents/implementer.md`.
+
 ## Steps
 
 1. Write a short working plan to `.agent/work/<tech spec name>.md` (git-ignored): the spec's steps
    as a checklist. Add the open MEDIUM and LOW findings from `.agent/reviews/<tech spec name>` under
    the step they belong to; settle them in the code and its tests, not in the spec. Update the plan
    as you go; it is what `/handoff` and `/resume` rely on.
-2. For each step: change the code, add or update the tests the spec lists, build (or typecheck) and test the
-   touched packages or projects (`AGENTS.md` has the commands). Use the `test-runner` subagent for
-   long runs.
+2. For each step, start the `implementer` subagent with the tech spec file name, the step, the
+   working plan path and the findings of that step. Small adjacent steps may go in one call. Read
+   its report and check the diff (`git diff`); if it reports `failed` or the diff is out of scope,
+   start it again with what to fix, or fix it here. Tick the step in the working plan. (Inline mode:
+   change the code, add or update the tests the spec lists, build (or typecheck) and test the touched
+   packages or projects (`AGENTS.md` has the commands); use the `test-runner` subagent for long
+   runs.)
 3. Commit per step when the user wants commits. Every commit message ends with
    `Spec: <tech spec file name>`.
-4. If reality contradicts the spec, stop and tell the user. (This applies while the spec is
+4. If reality contradicts the spec (the `implementer` reports `blocked`), stop and tell the user. (This applies while the spec is
    `approved`; an `implemented` spec is frozen and only a new spec can change it.) Either the spec is updated (still
    `approved`, with a short "Changed during implementation" note), or the work goes back to
    `/techspec`.
